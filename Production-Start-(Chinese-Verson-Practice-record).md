@@ -500,6 +500,12 @@ LoadModule passenger_module /usr/lib/apache2/modules/mod_passenger.so
 PassengerRoot /usr
 PassengerRuby /usr/bin/ruby
 ```
+最新的Apache配置文件应该不再是httpd.conf，可能需要命令apache2 -V查看路径和配置文件名，应该是这个路径下HTTPD_ROOT="/etc/apache2"的SERVER_CONFIG_FILE="apache2.conf"这个文件。
+
+```
+sudo nano /etc/apache2/apache2.conf 
+#把上面三行复制进来
+```
 
 如果您由于权限问题而无法启动应用程序，则可能需要将此行添加到 passenger.conf、站点配置文件或 httpd.conf（其中 canvasuser 是 Canvas 运行的用户，例如 Debian/Ubuntu 系统上的 *www-data*）：
 
