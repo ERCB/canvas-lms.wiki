@@ -386,6 +386,21 @@ sysadmin@appserver:/var/canvas$ sudo RAILS_ENV=production bundle exec rake brand
 sysadmin@appserver:/var/canvas$ RAILS_ENV=production bundle exec rake db:initial_setup
 # 注意，这一步会有一个交互的页面，提示用户输入管理员的账户（邮箱），还有管理员的密码。
 ```
+这一步可能会有rake aborted的报错：
+
+StandardError: An error has occurred, this and all later migrations canceled:
+undefined method `id' for nil:NilClass
+
+
+参考英文版本教程的处理方式
+Note (2022-Aug-04): A few issues exist in the initial setup script that can be worked around using the following commands:
+```
+sysadmin@appserver:/var/canvas$ mv db/migrate/20210823222355_change_immersive_reader_allowed_on_to_on.rb .
+sysadmin@appserver:/var/canvas$ mv db/migrate/20210812210129_add_singleton_column.rb db/migrate/20111111214311_add_singleton_column.rb
+sysadmin@appserver:/var/canvas$ RAILS_ENV=production bundle exec rake db:initial_setup
+sysadmin@appserver:/var/canvas$ mv 20210823222355_change_immersive_reader_allowed_on_to_on.rb db/migrate/.
+sysadmin@appserver:/var/canvas$ RAILS_ENV=production bundle exec rake db:migrate
+```
 
 请注意，此初始设置将交互式提示您创建管理员帐户，默认帐户的名称，以及是否将使用数据提交给引导程序。 通过设置以下环境变量，提示可以“预先填充”：
 
