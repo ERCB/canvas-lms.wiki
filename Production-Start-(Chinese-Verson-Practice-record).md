@@ -755,7 +755,10 @@ sysadmin@appserver:/var/canvas$ sudo ln -s /var/canvas/script/canvas_init /etc/i
 sysadmin@appserver:/var/canvas$ sudo update-rc.d canvas_init defaults
 sysadmin@appserver:/var/canvas$ sudo /etc/init.d/canvas_init start
 ```
-
+最后这一命令会报错bundle版本是2.1.x太低,但是明明是2.2的，执行以下命令解决
+```
+sudo gem install bundler
+```
 
 
 ### 十二、开启服务器
